@@ -361,7 +361,9 @@ const normalQuestions = {
     { id: "9-4", text: "나는 친구들과 긴장을 풀고 마음 편하게 지낸다." },
     { id: "9-5", text: "나는 사람들을 유쾌하고 편하게 대한다." },
     { id: "9-6", text: "사람들은 나를 그냥 좋아한다." },
-    { id: "9-7", text: "나는 세상에 대해 낙관적인 편이다." }
+    { id: "9-7", text: "나는 세상에 대해 낙관적인 편이다." },
+    { id: "9-8", text: "사람들이 하는 일은 각자의 몫이며 나와 상관없는 일이다." },
+    { id: "9-9", text: "나는 조화로움을 추구하는 평화주의자이다." }
   ]
 };
 
@@ -1324,10 +1326,13 @@ function calculateResults() {
   let typeScores = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 };
   
   Object.keys(answers).forEach(qid => {
+    const suffix = qid.split('-')[1];
+    if (suffix === '10') return; // skip special 10th questions
     const type = parseInt(qid.split('-')[0]);
     const scoreVal = mapScore(answers[qid]);
     typeScores[type] += scoreVal;
   });
+
 
   // 2. Pure integer percentage for radar/bar display
   let percentages = {};
