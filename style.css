@@ -483,12 +483,18 @@ input, button, select, textarea, ::placeholder {
 
 .progress-character {
   position: absolute;
-  top: -12px;
+  top: -30px;
   left: 0%;
-  font-size: 19px;
+  line-height: 0;
   transform: translateX(-50%);
   transition: left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
+}
+
+.progress-character img {
+  height: 34px;
+  width: auto;
+  filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.6));
 }
 
 .progress-character.walking {
@@ -570,14 +576,15 @@ input, button, select, textarea, ::placeholder {
 
 /* Selected option visual highlights */
 .option-label.selected {
-  background: rgba(253, 224, 71, 0.08);
-  border-color: var(--accent-color);
-  box-shadow: 0 0 10px rgba(253, 224, 71, 0.1);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.55), 0 0 28px rgba(210, 200, 255, 0.3), inset 0 0 14px rgba(255, 255, 255, 0.14);
 }
 
 .option-label.selected span {
-  color: var(--accent-color);
+  color: #ffffff;
   font-weight: 700;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.75);
 }
 
 .quiz-card .actions {
@@ -683,12 +690,18 @@ input, button, select, textarea, ::placeholder {
 
 .progress-character {
   position: absolute;
-  top: -12px;
+  top: -30px;
   left: 0%;
-  font-size: 19px;
+  line-height: 0;
   transform: translateX(-50%);
   transition: left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
+}
+
+.progress-character img {
+  height: 34px;
+  width: auto;
+  filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.6));
 }
 
 .progress-character.walking {
@@ -768,14 +781,15 @@ input, button, select, textarea, ::placeholder {
 
 /* Selected option visual highlights */
 .option-label.selected {
-  background: rgba(253, 224, 71, 0.08);
-  border-color: var(--accent-color);
-  box-shadow: 0 0 10px rgba(253, 224, 71, 0.1);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.55), 0 0 28px rgba(210, 200, 255, 0.3), inset 0 0 14px rgba(255, 255, 255, 0.14);
 }
 
 .option-label.selected span {
-  color: var(--accent-color);
+  color: #ffffff;
   font-weight: 700;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.75);
 }
 
 .quiz-card .actions {
@@ -1368,8 +1382,11 @@ input, button, select, textarea, ::placeholder {
   }
 
   .progress-character {
-    font-size: 18px !important;
-    top: -12px !important;
+    top: -28px !important;
+  }
+
+  .progress-character img {
+    height: 30px !important;
   }
 
   /* Quiz Question Block */

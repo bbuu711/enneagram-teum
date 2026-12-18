@@ -22,110 +22,27 @@ class GameSound {
   }
 
   startBgm() {
-    if (this.bgmPlaying) {
-      if (this.ctx && this.ctx.state === 'suspended') {
-        this.ctx.resume();
-      }
-      return;
-    }
     this.init();
-    if (!this.ctx) return;
-
-    this.bgmPlaying = true;
-    this.bgmGain = this.ctx.createGain();
-    this.bgmGain.gain.setValueAtTime(this.muted ? 0 : 0.16, this.ctx.currentTime);
-    this.bgmGain.connect(this.ctx.destination);
-
-    // Ethereal mystical chord progression for "The Rift of Memories"
-    const progression = [
-      // Fmaj7: F3, A3, C4, E4
-      [174.61, 220.00, 261.63, 329.63],
-      // Am7: A3, C4, E4, G4
-      [220.00, 261.63, 329.63, 392.00],
-      // Dm9: D3, F3, A3, C4, E4
-      [146.83, 174.61, 220.00, 261.63, 329.63],
-      // Em7: E3, G3, B3, D4
-      [164.81, 196.00, 246.94, 293.66],
-      // Cmaj7: C3, G3, B3, E4
-      [130.81, 196.00, 246.94, 329.63],
-      // G6: G3, B3, D4, E4
-      [196.00, 246.94, 293.66, 329.63]
-    ];
-
-    const melodyNotes = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
-    const chordDuration = 5.2;
-
-    const playNextMeasure = () => {
-      if (!this.bgmPlaying || !this.ctx) return;
-      if (this.ctx.state === 'suspended') {
-        this.ctx.resume();
+    // Real BGM track: "Yoiyami Core Theme – Deep Blue Ambient Piano" (OpenGameArt, CC0)
+    if (!this.bgmAudio) {
+      this.bgmAudio = new Audio('assets/audio/bgm_deep_blue.mp3');
+      this.bgmAudio.loop = true;
+      this.bgmAudio.volume = 0.4;
+      this.bgmAudio.preload = 'auto';
+    }
+    this.bgmAudio.muted = this.muted;
+    if (this.bgmAudio.paused) {
+      const p = this.bgmAudio.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => { this.bgmPlaying = true; }).catch(() => { /* autoplay blocked; retried on next interaction */ });
       }
-
-      const now = this.ctx.currentTime;
-      const currentChord = progression[this.chordStep % progression.length];
-      this.chordStep++;
-
-      // Warm Lowpass Filter for Dreamy Ambient Sound
-      const filter = this.ctx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(500, now);
-      filter.frequency.linearRampToValueAtTime(720, now + chordDuration * 0.5);
-      filter.frequency.linearRampToValueAtTime(500, now + chordDuration);
-      filter.connect(this.bgmGain);
-
-      // Pad Oscillators
-      currentChord.forEach((freq, idx) => {
-        const osc = this.ctx.createOscillator();
-        const chordGain = this.ctx.createGain();
-
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, now);
-        osc.detune.setValueAtTime((Math.random() - 0.5) * 10, now);
-
-        chordGain.gain.setValueAtTime(0.0001, now);
-        chordGain.gain.linearRampToValueAtTime(0.022, now + 1.8);
-        chordGain.gain.setValueAtTime(0.022, now + chordDuration - 1.8);
-        chordGain.gain.linearRampToValueAtTime(0.0001, now + chordDuration);
-
-        osc.connect(chordGain);
-        chordGain.connect(filter);
-
-        osc.start(now);
-        osc.stop(now + chordDuration + 0.1);
-      });
-
-      // Ambient Music Box / Bell Chimes
-      if (Math.random() > 0.2) {
-        const bellTime = now + 1.2 + Math.random() * (chordDuration - 2.6);
-        const bellFreq = melodyNotes[Math.floor(Math.random() * melodyNotes.length)];
-
-        const bellOsc = this.ctx.createOscillator();
-        const bellGain = this.ctx.createGain();
-
-        bellOsc.type = 'sine';
-        bellOsc.frequency.setValueAtTime(bellFreq, bellTime);
-
-        bellGain.gain.setValueAtTime(0.0001, bellTime);
-        bellGain.gain.linearRampToValueAtTime(0.028, bellTime + 0.04);
-        bellGain.gain.exponentialRampToValueAtTime(0.0001, bellTime + 2.5);
-
-        bellOsc.connect(bellGain);
-        bellGain.connect(this.bgmGain);
-
-        bellOsc.start(bellTime);
-        bellOsc.stop(bellTime + 2.6);
-      }
-
-      this.bgmTimer = setTimeout(playNextMeasure, (chordDuration - 0.2) * 1000);
-    };
-
-    playNextMeasure();
+    }
   }
 
   toggleMute() {
     this.muted = !this.muted;
-    if (this.bgmGain && this.ctx) {
-      this.bgmGain.gain.setValueAtTime(this.muted ? 0 : 0.16, this.ctx.currentTime);
+    if (this.bgmAudio) {
+      this.bgmAudio.muted = this.muted;
     }
     return this.muted;
   }
@@ -454,7 +371,7 @@ for (let i = 0; i < questionsList.length; i += questionsPerPage) {
       text: "틈새의 기억\n(Memories of the Rift)",
       story: [
         "표면을 지나 조금 더 깊은 곳,\n'틈새의 기억'에 도착했어.",
-        "이곳에서는 네가 평소에 무심코 지나쳤던\n내면의 갈등들이 안개처럼 피어오르지.",
+        "이곳에서는 네가 평소에 무심코 지나쳤던\n내면의 생각들이 안개처럼 피어오르지.",
         "우리의 진짜 '틈'이 숨어있는 곳으로 가는\n중요한 길목이야."
       ]
     });
